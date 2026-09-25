@@ -1,6 +1,6 @@
 ## Website
 
-To view the site, [click here](https://bznerd.github.io/portfolio/).
+To view the site, [click here](https://benzemp.github.io/portfolio/).
 
 ## Built With
 
@@ -135,7 +135,7 @@ devportfolio/
 If you'd like to run it locally:
 
 ```
-git clone https://github.com/bznerd/portfolio.git
+git clone https://github.com/benzemp/portfolio.git
 cd portfolio
 npm install
 ```
