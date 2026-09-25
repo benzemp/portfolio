@@ -8,13 +8,29 @@ export const siteConfig = {
   buttonColor: "#a6a4b0",
   social: {
     email: "bcampbell72@gatech.edu",
-    linkedin: "https://www.linkedin.com/in/ben-campbell-5bba36225/",
-    github: "https://github.com/bznerd",
+    linkedin: "https://www.linkedin.com/in/benzemp",
+    github: "https://github.com/benzemp",
   },
   aboutMe:
-    "Hi, I’m Ben. I’m an undergrad at Georgia Tech studying electrical engineering with a minor in computer science. I’m in love with everything related to robotics and low-level programming. I've dipped my toes in on just about everything from optimal control to PCB design. I love robotics because it’s all about building elegant systems, and high-level design is where I excel.\n\nCurrently I’m working on building robust hardware and software to control guided high-power rockets with the GNC club at Georgia Tech, and developing multi-robot autonomous systems with the IEEE Hardware Competition team.",
-  skills: ["C/C++", "Python", "STM32 MCUs", "Linux", "Altium Designer", "Git", "Docker"],
+    "Hi, I’m Ben. I’m an undergrad at Georgia Tech studying electrical engineering. I’m in love with everything related to robotics and low-level programming. I've dipped my toes in on just about everything from optimal control to PCB design. I love robotics because it’s all about building elegant systems, and high-level design is where I excel.\n\nCurrently I’m working on building robust hardware and software to control guided high-power rockets with the GNC club at Georgia Tech.",
+  skills: ["C/C++", "Python", "STM32 MCUs", "RF/Mixed-signal PCB design", "Linux", "Altium Designer", "KiCad", "Git", "Docker"],
   projects: [
+    { id: "avl_rx2",
+      name: "Satellite Signal Acqusition Receiver",
+      description:
+        "Designed an L-band superheterodyne receiver and wrote embedded firmware implementing DSP algorithms to identify satellite beacon signals and report acquisition/pointing quality metrics.",
+      skills: ["RF/Mixed Signal PCB Design", "Embedded C", "DSP"],
+      p1: "I developed this receiver module while interning at AvL Technologies to replace the existing primary signal source on the antenna control units (ACUs). During my previous internship at AvL I had been exposed to some of the shortcomings of the existing module and fresh off a year of school learning about e-mag and signal processing I came back with an idea for alternative solution that utilized a low-cost signal processing oriented MCU to acquire the satellite beacon signals digitally through the built-in ADCs and utilize DSP algorithms to provide more detailed signal metrics. The project taught me new skills in RF/mixed signal PCB design practices, and developing embedded firmware for signal processing applications. I pitched this alternative architecture and after getting approval began prototyping.\n\nThe largest barrier to the project was achieving high enough sample rates to have sufficient bandwidth without resorting to expensive external ADCs and an FPGA to process the data. Initially I developed a solution that interleaved several ADCs sampling out of phase to achieve higher effective rates but due to drawbacks in the implementation decided to sacrifice memory and processing speed to utilize an MCU with faster ADCs. This shifted the burden to developing firmware that could cope with the strict memory/processing limitations through careful memory management, reuse of buffers, and optimization of ISRs and DMA transfers. After demonstrating the expanded capabilities of the prototype and verifying real-world performance I proceeded with the production design. I developed a new module conforming to the existing form factor to enable backwards compatibility with existing systems. The PCB layout was challenging to integrate several switch-mode regulators, an RF frontend, and digital circuitry in a small board area while maintaining good signal integrity design practices. My final solution was a similar cost, more compact, and featured expanded capabilities compared to the existing module.",
+      image1: "/portfolio/avl_rx2.png",
+    }
+    { id: "mfc",
+      name: "Modular Flight Computer",
+      description:
+        "The Modular Flight Computer (MFC) is a compact STM32H7 based flight computer for actively controlled rockets. The MFC is designed to serve as the core component of the GNC Modular Avionics System or as a standalone flight recorder and recovery deployment system. The MFC features a set of basic sensors for state estimation and a wide host of communication interfaces to facilitate expansion of the system.",
+      skills: ["Alitum Designer", "PCB Layout", "System Design"],
+      p1: "I designed the Modular Flight Computer (MFC) for the Georgia Tech Guidance Navigation and Control (GNC) rocketry club. As the electrical lead, my primary goal in developing a new avionics system was making a system that doesn’t get in the way of us flying rockets. The goal was to move away from the large, complex, bespoke flight computers we had built for specific rockets in the past and make something modular, compact, cheap, and easy to develop software on. The MFC is approximately the size of a credit card, features a high-performance STM32H7 MCU, a minimal set of sensors for state estimation, flash memory for data logging, and a wide variety of communication buses. The flight computer can serve as a standalone flight recorder and recovery deployment system with the integrated IMU, barometer, and high current pyro ignition channels. The CAN FD bus, I2C, UART, SPI, ADC, and GPIO interfaces allow just about anything to be connected to the flight computer so we can add complexity only where its needed. The CAN FD bus is the backbone of the modular avionics system, allowing any components in the system with an MCU to communicate. The CAN FD protocol offers a good balance of simplicity and low cost hardware while still being highly robust and offering high data rates. In order to support our missions with more stringent state-estimation requirements, the MFC features a connector for attaching a daughter card with more sensors. This allows the addition of a higher precision IMU, magnetometer, and RTK GPS to enable cm level positioning and sub-microsecond precision global time. The MFC supports code deployment, flash memory access, and serial communication over the USB-C port, but also includes a SWD interface for more serious debugging sessions.",
+      image1: "/portfolio/mfc.png",
+    }
     {
       id: "traj-opt",
       name: "Double Jointed Arm Traj-Opt",
@@ -47,6 +63,17 @@ export const siteConfig = {
     {
       company: "AvL Technologies",
       title: "Hardware/Software Engineering Intern",
+      dateRange: "May 2026- Aug 2026",
+      bullets: [
+        "Proposed, prototyped, and designed an L-band superhetrodyne receiver implementing DSP on an embedded software for satellite signal acqusition",
+	"Wrote embedded firmware for signal processing on a memory constrained platform and designed schematic and mixed-signal PCB layout",
+	"Solution preserved backwards compatability with existing products with a similar form factor and price point",
+      ],
+    },
+
+    {
+      company: "AvL Technologies",
+      title: "Hardware/Software Engineering Intern",
       dateRange: "May 2025- Jul 2025",
       bullets: [
         "Prototyped a differential GPS based AHRS system with higher accuracy and faster heading acquisition times than commericial options for 80% cheaper",
@@ -69,11 +96,10 @@ export const siteConfig = {
     {
       school: "Georgia Institue of Technology",
       degree: "Bachelor of Science in Electrical Engineering",
-      dateRange: "2024 - 2028",
+      dateRange: "Aug 2024 - Dec 2027",
       achievements: [
-        "Junior by credit hours w/ 4.0 GPA",
-	"Guidance Navigation and Control Club software and electrical team member",
-        "IEEE SoutheastCon Hardware Competition Lead",
+        "Senior by credit hours w/ 4.0 GPA",
+	"Guidance Navigation and Control Club Electrical Lead",
       ],
     },
   ],
